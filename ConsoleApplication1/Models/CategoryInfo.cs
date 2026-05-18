@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace ConsoleApplication1.Models {
-    public readonly struct CategoryInfo {
+    public struct CategoryInfo {
         public string Name { get; }
         public string Code { get; }
 
