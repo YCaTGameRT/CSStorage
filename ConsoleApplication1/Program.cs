@@ -22,46 +22,44 @@ namespace ConsoleApplication1 {
             manager.Add(part1);
             manager.Add(part2);
 
-            Console.WriteLine("=== ДЕМОНСТРАЦИЯ СОБЫТИЙ ===");
+            Console.Write("События:\n");
 
             manager.OnLowStock += Manager_OnLowStock;
 
-            Console.WriteLine("Изменяем количество 'C# in a Nutshell' на 4:");
+            Console.Write("Изменяем количество 'C# in a Nutshell' на 4:\n");
             manager.UpdateQuantity("C# in a Nutshell", 4);
 
             manager.OnLowStock -= Manager_OnLowStock;
 
-            Console.WriteLine("\nИзменяем количество 'C# in a Nutshell' на 2 (после отписки):");
+            Console.Write("\nИзменяем количество 'C# in a Nutshell' на 2 (после отписки):\n");
             manager.UpdateQuantity("C# in a Nutshell", 2);
 
 
-            Console.WriteLine("\n=== ДЕМОНСТРАЦИЯ ЛИНК АНАЛИТИКИ ===");
+            Console.Write("\nЛинк аоналитика:\n");
 
-            Console.WriteLine("\nТовары с остатком <= 5 (сортировка по имени):");
+            Console.Write("\nТовары с остатком <= 5 (сортировка по имени):\n");
             foreach (var item in manager.GetLowStockItems(5)) {
-                Console.WriteLine($"- {item.Name} (Остаток: {item.Quantity})");
+                Console.Write($"- {item.Name} (Остаток: {item.Quantity})\n");
             }
 
-            Console.WriteLine("\nТовары по категориям:");
+            Console.Write("\nТовары по категориям:");
             foreach (var group in manager.GetItemsByCategory()) {
-                Console.WriteLine($"Категория: {group.Key}");
+                Console.Write($"Категория: {group.Key}");
                 foreach (var item in group) {
-                    Console.WriteLine($"  -> {item.Name}");
+                    Console.Write($"  -> {item.Name}");
                 }
             }
 
-            Console.WriteLine($"\nОбщая стоимость товаров на складе: {manager.GetTotalInventoryValue()} руб.");
+            Console.Write($"\nОбщая стоимость товаров на складе: {manager.GetTotalInventoryValue()} руб.\n");
 
-            Console.WriteLine("\nТоп-1 категория по общей стоимости:");
+            Console.Write("\nТоп-1 категория по общей стоимости:\n");
             foreach (var catName in manager.GetTopCategoriesByValue(1)) {
-                Console.WriteLine($"- {catName}");
+                Console.Write($"- {catName}");
             }
-
-            Console.ReadKey();
         }
         private static void Manager_OnLowStock(string itemName, int currentQuantity) {
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[ВНИМАНИЕ] Товар '{itemName}' заканчивается! Осталось всего: {currentQuantity} шт.");
+            Console.Write($"[ВНИМАНИЕ] Товар '{itemName}' заканчивается! Осталось всего: {currentQuantity} шт.\n");
             Console.ResetColor();
         }
     }

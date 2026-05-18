@@ -13,15 +13,15 @@ namespace ConsoleApplication1.Models {
 
         public HardwarePart(string name, decimal price, int quantity, CategoryInfo category) {
             if (string.IsNullOrWhiteSpace(name)) {
-                Console.WriteLine("Ошибка: Название детали не может быть пустым.");
+                Console.Write("Ошибка: Название детали не может быть пустым\n");
                 return;
             }
             if (price < 0) {
-                Console.WriteLine("Ошибка: Цена детали не может быть отрицательной.");
+                Console.Write("Ошибка: Цена детали не может быть отрицательной\n");
                 return;
             }
             if (quantity < 0) {
-                Console.WriteLine("Ошибка: Количество детали не может быть отрицательным.");
+                Console.Write("Ошибка: Количество детали не может быть отрицательным\n");
                 return;
             }
 

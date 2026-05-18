@@ -16,7 +16,7 @@ namespace ConsoleApplication1.Services {
             if (item == null || string.IsNullOrEmpty(item.Name)) return;
 
             if (_storage.ContainsKey(item.Name)) {
-                Console.WriteLine($"Товар {item.Name} уже есть на складе. Используйте обновление.");
+                Console.Write($"Товар {item.Name} уже есть на складе. Используйте обновление\n");
                 return;
             }
             _storage.Add(item.Name, item);
@@ -30,12 +30,12 @@ namespace ConsoleApplication1.Services {
 
         public void UpdateQuantity(string name, int newQuantity) {
             if (!_storage.ContainsKey(name)) {
-                Console.WriteLine($"Товар {name} не найден.");
+                Console.Write($"Товар {name} не найден\n");
                 return;
             }
 
             if (newQuantity < 0) {
-                Console.WriteLine("Количество не может быть отрицательным.");
+                Console.Write("Количество не может быть отрицательным\n");
                 return;
             }
 
